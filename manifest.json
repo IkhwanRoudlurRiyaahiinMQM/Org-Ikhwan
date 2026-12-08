@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "MAQOOSHIDUL QUR-AAN 12",
-  "short_name": "MQ12",
-  "description": "Aplikasi web terpadu MAQOOSHIDUL QUR-AAN 12 untuk pengelolaan keanggotaan, keuangan, mulazammah, tabungan safari, arsip digital, serta presensi dan tugas.",
+  "name": "Ikhwan Roudlur Riyaahiin Minal Maqooshidil Qur'aanil Mubiin",
+  "short_name": "Ikhwan MQM",
+  "description": "Aplikasi web terpadu Ikhwan Roudlur Riyaahiin Minal Maqooshidil Qur'aanil Mubiin (Ikhwan MQM) untuk pengelolaan keanggotaan, keuangan, mulazammah, tabungan safari, arsip digital, serta presensi dan tugas.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
