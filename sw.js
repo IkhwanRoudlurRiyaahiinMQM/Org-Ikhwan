@@ -48,7 +48,7 @@ try {
   importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 } catch (e) {}
 
-const CACHE_VERSION = 'v2026.12.08.1616';
+const CACHE_VERSION = 'v2026.12.08.1631';
 const CACHE_NAME = 'ikhwan-' + CACHE_VERSION;
 // Hanya precache aset ikon statis & manifest — DILARANG precache ./, ./index.html, atau ./version.json agar build terbaru langsung aktif
 const ASSETS_TO_CACHE = [
