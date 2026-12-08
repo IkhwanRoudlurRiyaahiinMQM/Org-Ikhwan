@@ -46,7 +46,7 @@ try {
   importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 } catch (e) {}
 
-const CACHE_VERSION = 'v2026.12.08.1546';
+const CACHE_VERSION = 'v2026.12.08.1604';
 const CACHE_NAME = 'ikhwan-onesignal-static-' + CACHE_VERSION;
 // Hanya cache aset ikon statis — DILARANG cache ./, ./index.html, atau respons API GAS agar UI & data selalu real-time
 const STATIC_ICON_ASSETS = [
