@@ -1,14 +1,14 @@
 {
   "id": "./",
   "name": "Ikhwan Roudlur Riyaahiin Minal Maqooshidil Qur'aanil Mubiin",
-  "short_name": "Ikhwan",
-  "description": "Aplikasi web terpadu Ikhwan Roudlur Riyaahiin Minal Maqooshidil Qur'aanil Mubiin (Ikhwan) untuk pengelolaan keanggotaan, keuangan, mulazammah, tabungan safari, arsip digital, serta presensi dan tugas.",
+  "short_name": "Ikhwan 4",
+  "description": "Aplikasi web terpadu Ikhwan Roudlur Riyaahiin Minal Maqooshidil Qur'aanil Mubiin (Ikhwan 4) untuk pengelolaan keanggotaan, keuangan, mulazammah, tabungan safari, arsip digital, serta presensi dan tugas.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#1E1B4B",
-  "theme_color": "#000080",
+  "background_color": "#001950",
+  "theme_color": "#0055FF",
   "icons": [
     {
       "src": "./apple-touch-icon.png",

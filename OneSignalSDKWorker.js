@@ -30,7 +30,7 @@ function withMq12NotifIcons(options) {
     if (self.registration && typeof self.registration.showNotification === 'function' && !self.registration.__mq12WrappedShowNotif) {
       const origShowNotification = self.registration.showNotification.bind(self.registration);
       self.registration.showNotification = function(title, options) {
-        return origShowNotification(String(title || 'Ikhwan'), withMq12NotifIcons(options));
+        return origShowNotification(String(title || 'Ikhwan 4'), withMq12NotifIcons(options));
       };
       self.registration.__mq12WrappedShowNotif = true;
     }
@@ -38,7 +38,7 @@ function withMq12NotifIcons(options) {
 })();
 
 function sendMq12Notification(title, options) {
-  return self.registration.showNotification(String(title || 'Ikhwan'), withMq12NotifIcons(options));
+  return self.registration.showNotification(String(title || 'Ikhwan 4'), withMq12NotifIcons(options));
 }
 self.sendMq12Notification = sendMq12Notification;
 
@@ -46,7 +46,7 @@ try {
   importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 } catch (e) {}
 
-const CACHE_VERSION = 'v2026.12.08.1519';
+const CACHE_VERSION = 'v2026.12.08.1546';
 const CACHE_NAME = 'ikhwan-onesignal-static-' + CACHE_VERSION;
 // Hanya cache aset ikon statis — DILARANG cache ./, ./index.html, atau respons API GAS agar UI & data selalu real-time
 const STATIC_ICON_ASSETS = [
@@ -68,7 +68,7 @@ self.addEventListener('message', (event) => {
   }
   if (event && event.data && event.data.type === 'SHOW_MQ12_NOTIFICATION') {
     event.waitUntil(
-      sendMq12Notification(event.data.title || 'Ikhwan', event.data.options || {})
+      sendMq12Notification(event.data.title || 'Ikhwan 4', event.data.options || {})
     );
   }
 });
