@@ -3,7 +3,7 @@
  * Mendukung instalasi native web app (Standalone), Push Notification berlogo resmi Ikhwan, & caching offline (Network-First)
  */
 
-// Helper Terpusat Ikon Notifikasi Resmi MQ12 (URL Absolut untuk Android/Desktop PWA)
+// Helper Terpusat Ikon Notifikasi Resmi Ikhwan (URL Absolut untuk Android/Desktop PWA)
 function getMq12NotifDefaultIcons() {
   const baseUrl = (typeof self !== 'undefined' && self.location ? self.location.href : '').replace(/[^/]*$/, '');
   return {
@@ -25,7 +25,7 @@ function withMq12NotifIcons(options) {
   });
 }
 
-// Bungkus self.registration.showNotification agar SEMUA notifikasi (termasuk SDK pihak ketiga) selalu berlogo resmi MQ12
+// Bungkus self.registration.showNotification agar SEMUA notifikasi (termasuk SDK pihak ketiga) selalu berlogo resmi Ikhwan
 (function wrapRegistrationShowNotification() {
   try {
     if (self.registration && typeof self.registration.showNotification === 'function' && !self.registration.__mq12WrappedShowNotif) {
@@ -48,21 +48,22 @@ try {
   importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 } catch (e) {}
 
-const CACHE_VERSION = 'v2026.12.08.1217';
-const CACHE_NAME = 'mq12-' + CACHE_VERSION;
+const CACHE_VERSION = 'v2026.12.08.1519';
+const CACHE_NAME = 'ikhwan-' + CACHE_VERSION;
 // Hanya precache aset ikon statis & manifest — DILARANG precache ./, ./index.html, atau ./version.json agar build terbaru langsung aktif
 const ASSETS_TO_CACHE = [
   './manifest.json',
-  './logo-mq12.png',
+  './logo.png',
   './logo-notif.png',
   './badge-notif.png',
   './apple-touch-icon.png',
   './apple-touch-icon-152x152.png',
   './apple-touch-icon-167x167.png',
+  './favicon.ico',
   './favicon-32x32.png',
   './icon-192x192.png',
   './icon-512x512.png',
-  './og-mq12.png'
+  './og-preview.jpg'
 ];
 
 self.addEventListener('message', (event) => {
@@ -161,7 +162,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME && key.startsWith('mq12-')) return caches.delete(key);
+          if (key !== CACHE_NAME && (key.startsWith('ikhwan-') || key.startsWith('mq12-'))) return caches.delete(key);
           return Promise.resolve();
         })
       );

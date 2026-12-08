@@ -3,7 +3,7 @@
  * Mendukung Push Notification OneSignal v16 berlogo resmi Ikhwan & instalasi Standalone (Network-First)
  */
 
-// Helper Terpusat Ikon Notifikasi Resmi MQ12 (URL Absolut untuk Android/Desktop PWA)
+// Helper Terpusat Ikon Notifikasi Resmi Ikhwan (URL Absolut untuk Android/Desktop PWA)
 function getMq12NotifDefaultIcons() {
   const baseUrl = (typeof self !== 'undefined' && self.location ? self.location.href : '').replace(/[^/]*$/, '');
   return {
@@ -46,15 +46,16 @@ try {
   importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 } catch (e) {}
 
-const CACHE_VERSION = 'v2026.12.08.1217';
-const CACHE_NAME = 'mq12-onesignal-static-' + CACHE_VERSION;
+const CACHE_VERSION = 'v2026.12.08.1519';
+const CACHE_NAME = 'ikhwan-onesignal-static-' + CACHE_VERSION;
 // Hanya cache aset ikon statis — DILARANG cache ./, ./index.html, atau respons API GAS agar UI & data selalu real-time
 const STATIC_ICON_ASSETS = [
   './manifest.json',
-  './logo-mq12.png',
+  './logo.png',
   './logo-notif.png',
   './badge-notif.png',
   './apple-touch-icon.png',
+  './favicon.ico',
   './favicon-32x32.png',
   './icon-192x192.png',
   './icon-512x512.png'
@@ -122,7 +123,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME && (key.startsWith('mq12-onesignal-') || key.startsWith('mq12-pwa-'))) return caches.delete(key);
+          if (key !== CACHE_NAME && (key.startsWith('ikhwan-onesignal-') || key.startsWith('mq12-onesignal-') || key.startsWith('mq12-pwa-'))) return caches.delete(key);
           return Promise.resolve();
         })
       );
