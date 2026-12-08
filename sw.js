@@ -1,6 +1,6 @@
 /**
- * Service Worker Ikhwan Roudlur Riyaahiin Minal Maqooshidil Qur'aanil Mubiin (Ikhwan MQM - PWA)
- * Mendukung instalasi native web app (Standalone), Push Notification berlogo resmi Ikhwan MQM, & caching offline (Network-First)
+ * Service Worker Ikhwan Roudlur Riyaahiin Minal Maqooshidil Qur'aanil Mubiin (Ikhwan - PWA)
+ * Mendukung instalasi native web app (Standalone), Push Notification berlogo resmi Ikhwan, & caching offline (Network-First)
  */
 
 // Helper Terpusat Ikon Notifikasi Resmi MQ12 (URL Absolut untuk Android/Desktop PWA)
@@ -31,7 +31,7 @@ function withMq12NotifIcons(options) {
     if (self.registration && typeof self.registration.showNotification === 'function' && !self.registration.__mq12WrappedShowNotif) {
       const origShowNotification = self.registration.showNotification.bind(self.registration);
       self.registration.showNotification = function(title, options) {
-        return origShowNotification(String(title || 'Ikhwan MQM'), withMq12NotifIcons(options));
+        return origShowNotification(String(title || 'Ikhwan'), withMq12NotifIcons(options));
       };
       self.registration.__mq12WrappedShowNotif = true;
     }
@@ -39,7 +39,7 @@ function withMq12NotifIcons(options) {
 })();
 
 function sendMq12Notification(title, options) {
-  return self.registration.showNotification(String(title || 'Ikhwan MQM'), withMq12NotifIcons(options));
+  return self.registration.showNotification(String(title || 'Ikhwan'), withMq12NotifIcons(options));
 }
 self.sendMq12Notification = sendMq12Notification;
 
@@ -48,7 +48,7 @@ try {
   importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 } catch (e) {}
 
-const CACHE_VERSION = 'v2026.12.08.1214';
+const CACHE_VERSION = 'v2026.12.08.1217';
 const CACHE_NAME = 'mq12-' + CACHE_VERSION;
 // Hanya precache aset ikon statis & manifest — DILARANG precache ./, ./index.html, atau ./version.json agar build terbaru langsung aktif
 const ASSETS_TO_CACHE = [
@@ -72,7 +72,7 @@ self.addEventListener('message', (event) => {
   }
   if (event && event.data && event.data.type === 'SHOW_MQ12_NOTIFICATION') {
     event.waitUntil(
-      sendMq12Notification(event.data.title || 'Ikhwan MQM', event.data.options || {})
+      sendMq12Notification(event.data.title || 'Ikhwan', event.data.options || {})
     );
   }
 });
@@ -85,14 +85,14 @@ self.addEventListener('push', (event) => {
   } catch (e) {
     try {
       const txt = event.data.text();
-      if (txt) payload = { title: 'Ikhwan MQM', body: txt };
+      if (txt) payload = { title: 'Ikhwan', body: txt };
     } catch (e2) {}
   }
   if (!payload || typeof payload !== 'object') return;
   // Lewatkan payload milik OneSignal SDK agar tidak muncul notifikasi ganda (ikon tetap dibungkus oleh wrapper showNotification)
   if (payload.custom && payload.custom.i) return;
 
-  const title = payload.title || payload.judul || 'Ikhwan MQM';
+  const title = payload.title || payload.judul || 'Ikhwan';
   const body = payload.body || payload.pesan || payload.alert || '';
   const targetUrl = (payload.data && payload.data.url) || payload.url || './index.html';
   event.waitUntil(
